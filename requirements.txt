@@ -1,4 +1,8 @@
-numpy>=1.21
-scipy>=1.7
-matplotlib>=3.4
-# plus OpenFOAM (ESI v1912+ or Foundation 8+), natively or in an Apptainer image
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+pyyaml>=6.0
+tabulate>=0.9
+torch>=2.2
+pytest>=8.0
