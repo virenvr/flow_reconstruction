@@ -1,0 +1,15 @@
+# dataset outputs and run artefacts (large; regenerate with generate_dataset.py)
+data/
+logs/
+retry_airfoils*.txt
+*.sif
+openfoam_sandbox/
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# editor / OS
+.DS_Store
+*.swp
