@@ -1,0 +1,134 @@
+# Default configuration for the sparse-sensor airfoil PINN capstone.
+# The study's fixed choices (airfoils, Re sets, angles, domain, sensors, noise levels) live in the
+# dataset generator, src/datagen/config.py, and are read from there (src/cfd.py). This file only holds
+# what the PINN side decides. Override with --override <yaml> or --set key.sub=value.
+
+seed: 42
+experiment_tag: baseline
+
+paths:
+  logs_dir: logs
+  outputs_dir: outputs
+
+data:
+  cfd_dir: data/raw/cfd        # the generator's --data-dir / DATA_DIR (airfoils.json, index.csv, mesh/, fields/, sensors/)
+  processed_dir: data/processed
+  batches: null                # generator batches to use (null = every batch in index.csv)
+  heldout_aoa: [2, 8]          # removed from conditioned-model training (angle interpolation test)
+  layout: 0                    # sensor layout (0 = default, 1-4 = sensitivity layouts)
+  noise_level: 0.01            # one of datagen NOISE_LEVELS (0, 0.01, 0.05)
+
+collocation:
+  n_interior: 20000           # single-case; the conditioned model uses n_interior_per_case
+  n_interior_per_case: 400
+  frac_uniform: 0.5
+  frac_wall: 0.35             # acceptance ~ exp(-d / wall_scale)
+  frac_wake: 0.15
+  wall_scale: 0.3
+  wake_spread: 0.15
+  n_boundary: 1000            # per soft boundary (inlet, top, bottom, outlet) single-case
+  n_boundary_per_case: 64
+  n_wall: 1000
+  n_wall_per_case: 64
+  resample_every: 1000
+  adaptive: none              # none | rar | rad
+  rar: {every: 2000, pool: 20000, n_add: 500, max_extra: 5000}
+  rad: {k: 1.0, c: 1.0}
+
+model:
+  name: pinn
+  output: uvp                 # uvp | streamfunction
+  hidden_layers: 8
+  hidden_width: 128
+  activation: tanh            # tanh | adaptive_tanh | sin | gelu
+  fourier_features: {enabled: false, n_features: 128, sigma: 5.0}
+  conditioning: none          # none (single case) | concat | film
+  film_hidden: [128, 128, 128]
+  hard_bc: true               # u = phi(d) * N_u, v = phi(d) * N_v
+  wall_fn: tanh               # linear: phi = d | tanh: phi = tanh(d / wall_length)
+  wall_length: 0.5
+  sdf_softmin_q: null         # null: exact distance; e.g. 20: smooth p-norm soft-min (trailing-edge kink)
+
+loss:
+  weights: {data: 1.0, pde: 1.0, bc: 1.0}
+  weighting: fixed            # fixed | grad_norm | ntk | self_adaptive
+  weighting_every: 1000
+  weighting_alpha: 0.9        # moving-average factor for grad_norm / ntk updates
+  ntk_points: 64
+  outlet_zero_grad: true
+  pde_terms: [cont, xmom, ymom]
+
+training:
+  mode: single_case           # single_case | conditioned
+  single_case: {airfoil: null, aoa: 4, re: 100}   # airfoil name, e.g. afl_012 (null = first training airfoil)
+  use_random_re: false        # conditioned model: also train on random-Re batches (split "none"),
+                              # minus runs at a validation / test Re
+  optimizer: adam
+  lr: 1.0e-3
+  lr_decay: {rate: 0.9, every: 1000}
+  iterations: 30000
+  lbfgs_finetune: true
+  lbfgs_iterations: 5000
+  lbfgs_float64: false
+  batch_cases: 32
+  log_every: 100
+  grad_norm_every: 500        # per-term gradient norms (costly; every N iterations)
+  val_every: 500
+  val_max_cases: 40
+  val_max_points: 20000
+  select_by: auto             # auto: val for conditioned, train_loss for single_case
+  early_stopping_patience: 20 # in validation checks; 0 disables
+  re_curriculum: {enabled: false, start_fraction: 0.0, ramp_fraction: 0.5}
+  case_sampling: uniform      # uniform | re_balanced | hard_case
+  hard_case_file: null        # per_case_errors.csv from a failure analysis
+  sensor_dropout: 0.0
+  sensor_noise_aug: 0.0
+  physics_extra_re: []        # unlabeled Re for physics-only points; never val/test Re
+  device: auto                # auto = cuda, then mps (Apple silicon), then cpu
+  num_threads: 0              # 0 = torch default
+
+diagnostics:
+  ntk_at: [0, 5000, 15000, -1]   # iterations (-1 = end); [] disables
+  ntk_points: 500
+  spectrum_grid: 256
+
+failure_analysis:
+  worst_k_percent: 5
+  failure_error: 0.10         # rel L2 above which a case "fails" (failure-curve Re)
+  representative_airfoils: auto   # auto: thin symmetric, thick, cambered per split; or a list of names
+  curve_splits: [train, val]       # train airfoils give Re 100-800, val airfoils 150-1000 (never test)
+  curve_angles: [4, 12]
+  curve_re: null                   # null = every Re the airfoil has; or a subset
+  curve_iterations: 30000
+  thresholds:
+    re_error_ratio: 1.5       # error at highest train Re / lowest train Re
+    re_gen_gap: 0.25          # (val - train) / train
+    aoa_error_ratio: 1.5      # error at |extreme AoA| / median AoA
+    geometry_error_ratio: 1.5 # worst geometry bin / best
+    grad_norm_ratio: 10.0
+    wall_error_ratio: 2.0     # near-wall error / far-field error
+    high_freq_fraction: 0.3   # share of residual energy at high wavenumbers
+    bc_residual: 1.0e-3
+    sensor_overfit_ratio: 5.0 # field error / sensor error
+    sensor_distance_ratio: 2.0
+    ntk_condition: 1.0e+8
+    stall_improvement: 0.01   # relative loss drop over last 20% of Adam (triggers when BELOW)
+    continuity_ratio: 1.0     # pde_cont / mean(pde_xmom, pde_ymom)
+
+pilot:
+  max_candidates: 4
+  budget_fraction: 0.25
+  seeds: [1, 2, 3]
+  primary_metric: val_rel_l2_mean
+  max_slice_degradation: 0.05
+  try_combination: true
+  combinations: [top2, top3, all]
+
+evaluate:
+  modes: [zero_shot, finetuned]
+  finetune_iterations: 2000
+  finetune_lr: 1.0e-4
+  train_fit_sample: 100       # cases sampled from training airfoils/angles/Re
+  extrapolation_re: [1000]    # test Re above the training range (reported separately)
+  max_cases_per_split: null
+  plot_cases: 3

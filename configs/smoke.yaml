@@ -1,0 +1,31 @@
+_base: default.yaml
+# Tiny settings to smoke-test the whole pipeline on synthetic generator output (src.synthetic). CPU, minutes.
+data:
+  cfd_dir: data/smoke/raw/cfd
+  processed_dir: data/smoke/processed
+  heldout_aoa: [4]
+paths: {logs_dir: logs/smoke, outputs_dir: outputs/smoke}
+collocation:
+  n_interior: 600
+  n_interior_per_case: 100
+  n_boundary: 50
+  n_boundary_per_case: 16
+  n_wall: 50
+  n_wall_per_case: 16
+  resample_every: 20
+  rar: {every: 20, pool: 500, n_add: 50, max_extra: 200}
+model: {hidden_layers: 3, hidden_width: 32}
+training:
+  iterations: 40
+  lbfgs_iterations: 5
+  batch_cases: 4
+  log_every: 10
+  grad_norm_every: 10
+  val_every: 20
+  val_max_cases: 3
+  val_max_points: 1000
+  device: cpu
+diagnostics: {ntk_at: [0, -1], ntk_points: 20, spectrum_grid: 32}
+failure_analysis: {curve_angles: [4], curve_re: [100, 400, 1000], curve_iterations: 20}
+pilot: {seeds: [1, 2], max_candidates: 2, budget_fraction: 0.5}
+evaluate: {finetune_iterations: 5, train_fit_sample: 4, max_cases_per_split: 4, plot_cases: 1}

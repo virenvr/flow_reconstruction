@@ -1,0 +1,3 @@
+# Fourier-feature sigma sweep
+model:
+  fourier_features: {enabled: true, n_features: 128, sigma: 1.0}

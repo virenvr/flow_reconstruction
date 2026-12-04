@@ -1,0 +1,10 @@
+# Stage 6 comparison (E5): conditioning by input concatenation instead of FiLM.
+training:
+  mode: conditioned
+  iterations: 100000
+  lbfgs_finetune: false
+  select_by: val
+model:
+  conditioning: concat
+  hidden_layers: 10
+  hidden_width: 256

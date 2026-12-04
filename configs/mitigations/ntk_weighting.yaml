@@ -1,0 +1,4 @@
+# Gradient imbalance / ill-conditioning: NTK-trace weights (Wang et al. 2022).
+loss:
+  weighting: ntk
+  weighting_every: 1000

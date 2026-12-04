@@ -1,0 +1,11 @@
+# Stage 6: one model across all training airfoils, angles and Re (use with --override).
+training:
+  mode: conditioned
+  iterations: 100000
+  batch_cases: 32
+  lbfgs_finetune: false
+  select_by: val
+model:
+  conditioning: film
+  hidden_layers: 10
+  hidden_width: 256
