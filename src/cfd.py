@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DATAGEN = Path(__file__).resolve().parent / "datagen"
+DATAGEN = Path(__file__).resolve().parent.parent / "datagen"
 if str(DATAGEN) not in sys.path:
     sys.path.insert(0, str(DATAGEN))
 
