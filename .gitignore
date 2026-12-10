@@ -13,3 +13,4 @@ __pycache__/
 # editor / OS
 .DS_Store
 *.swp
+.sbatch

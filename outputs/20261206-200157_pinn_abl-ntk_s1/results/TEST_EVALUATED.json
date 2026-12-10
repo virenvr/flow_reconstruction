@@ -1,0 +1,18 @@
+{
+  "evaluated": "2026-12-08 14:23:46",
+  "models": {
+    "final": "20261206-200157_pinn_abl-ntk_s1",
+    "abl-fourier_s1": "20261206-201457_pinn_abl-fourier_s1"
+  },
+  "n_cases": {
+    "fit": 100,
+    "heldout_angles": 600,
+    "test_unseen": 900,
+    "test_extrap": 180
+  },
+  "timing": {
+    "mean_inference_s": 0.2927933193606539,
+    "mean_cfd_s": 692.2184831460675,
+    "speedup": 2364.188105990949
+  }
+}

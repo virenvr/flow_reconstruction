@@ -1,0 +1,9 @@
+model,mode,t,rel_l2_mean
+abl-fourier_s1,zero_shot,"(0.0621, 0.087]",0.660975591212879
+abl-fourier_s1,zero_shot,"(0.087, 0.114]",0.6509884125472587
+abl-fourier_s1,zero_shot,"(0.114, 0.148]",0.6421515245128561
+abl-fourier_s1,zero_shot,"(0.148, 0.177]",0.630910716343809
+final,zero_shot,"(0.0621, 0.087]",0.6218492524859346
+final,zero_shot,"(0.087, 0.114]",0.6215555440496515
+final,zero_shot,"(0.114, 0.148]",0.6291443960534202
+final,zero_shot,"(0.148, 0.177]",0.6328932326884917
