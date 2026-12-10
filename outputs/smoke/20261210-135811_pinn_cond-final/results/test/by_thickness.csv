@@ -1,0 +1,5 @@
+model,mode,t,rel_l2_mean
+baseline,finetuned,"(0.121, 0.177]",0.6642693852384886
+baseline,zero_shot,"(0.121, 0.177]",0.6963572365542253
+final,finetuned,"(0.121, 0.177]",0.6642693852384886
+final,zero_shot,"(0.121, 0.177]",0.6963572365542253

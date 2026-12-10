@@ -1,0 +1,3 @@
+candidate,primary_mean,primary_std,delta_primary,delta_primary_rel,targeted,targeted_mean_rel,pde_ok,worst_slice,worst_slice_degradation,guardrail_ok,significant,time_per_iter_ms,passes
+ntk_weighting,0.8603470623493195,0.19711590740207469,-0.07764256993929541,-0.08277550973549053,grad_norm_ratio +10.0%,0.09998073429994273,True,,0.0,True,False,160.89051175513305,False
+fourier_features,1.2854100565115611,0.020310186975763235,0.3474204242229463,0.37038834147374317,val_error_high_freq -68.1%,-0.6805529008149067,False,re_100,0.37038834147374317,False,False,50.80979659687728,False

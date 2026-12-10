@@ -1,0 +1,11 @@
+{
+  "chosen": null,
+  "groups": {
+    "ntk_weighting": [
+      "ntk_weighting"
+    ],
+    "fourier_features": [
+      "fourier_features"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "run_id": "20261210-135631_pinn_baseline",
+  "signals": {
+    "re_error_ratio": null,
+    "re_gen_gap": null,
+    "aoa_error_ratio": null,
+    "geometry_error_ratio": null,
+    "grad_norm_ratio": 2.174108762230839,
+    "ntk_condition": 453826092133.9277,
+    "wall_error_ratio": 1.159628802578087,
+    "high_freq_fraction": 0.10354457612533753,
+    "bc_residual": 0.04185928450897336,
+    "sensor_overfit_ratio": 1.493160636315829,
+    "sensor_distance_ratio": 0.706759329563732,
+    "continuity_ratio": 7.513315153070446,
+    "stall_improvement": null
+  },
+  "modes": {
+    "high_re_failure": {
+      "signal": "re_error_ratio",
+      "value": null,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    },
+    "poor_re_generalization": {
+      "signal": "re_gen_gap",
+      "value": null,
+      "threshold": 0.25,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    },
+    "hard_aoa": {
+      "signal": "aoa_error_ratio",
+      "value": null,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    },
+    "hard_geometry": {
+      "signal": "geometry_error_ratio",
+      "value": null,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    },
+    "gradient_pathology": {
+      "signal": "grad_norm_ratio",
+      "value": 2.174108762230839,
+      "threshold": 10.0,
+      "triggered": false,
+      "severity": 0.2174108762230839,
+      "description": "One loss term dominates the parameter gradients"
+    },
+    "ntk_ill_conditioning": {
+      "signal": "ntk_condition",
+      "value": 453826092133.9277,
+      "threshold": 100000000.0,
+      "triggered": true,
+      "severity": 4538.260921339277,
+      "description": "Large max/min NTK eigenvalue ratio"
+    },
+    "localized_failure": {
+      "signal": "wall_error_ratio",
+      "value": 1.159628802578087,
+      "threshold": 2.0,
+      "triggered": false,
+      "severity": 0.5798144012890435,
+      "description": "Error concentrated near the wall / edges"
+    },
+    "spectral_bias": {
+      "signal": "high_freq_fraction",
+      "value": 0.10354457612533753,
+      "threshold": 0.3,
+      "triggered": false,
+      "severity": 0.34514858708445845,
+      "description": "Residual / error energy at high wavenumbers (missing sharp features)"
+    },
+    "bc_violation": {
+      "signal": "bc_residual",
+      "value": 0.04185928450897336,
+      "threshold": 0.001,
+      "triggered": true,
+      "severity": 41.85928450897336,
+      "description": "No-slip or far-field residual above threshold"
+    },
+    "sensor_overfitting": {
+      "signal": "sensor_overfit_ratio",
+      "value": 1.493160636315829,
+      "threshold": 5.0,
+      "triggered": false,
+      "severity": 0.2986321272631658,
+      "description": "Sensors fitted but field error high (data-physics conflict)"
+    },
+    "under_observed": {
+      "signal": "sensor_distance_ratio",
+      "value": 0.706759329563732,
+      "threshold": 2.0,
+      "triggered": false,
+      "severity": 0.353379664781866,
+      "description": "Error grows with distance from the nearest sensor"
+    },
+    "continuity_error": {
+      "signal": "continuity_ratio",
+      "value": 7.513315153070446,
+      "threshold": 1.0,
+      "triggered": true,
+      "severity": 7.513315153070446,
+      "description": "Continuity residual large relative to the momentum residual"
+    },
+    "optimizer_stall": {
+      "signal": "stall_improvement",
+      "value": null,
+      "threshold": 0.01,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    }
+  }
+}

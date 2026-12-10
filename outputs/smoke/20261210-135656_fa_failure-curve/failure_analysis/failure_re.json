@@ -1,0 +1,59 @@
+{
+  "threshold": 0.1,
+  "failure_re": {
+    "afl_001_aoa4": {
+      "failure_re_velocity": 100.0,
+      "failure_re_pressure": 100.0,
+      "errors_by_re": {
+        "100.0": {
+          "rel_l2_vel": 0.2791956067085266,
+          "rel_l2_p": 1.0011752843856812,
+          "rel_l2_mean": 0.5652675330638885
+        },
+        "400.0": {
+          "rel_l2_vel": 0.34877634048461914,
+          "rel_l2_p": 1.0100963115692139,
+          "rel_l2_mean": 0.6034473280111948
+        }
+      }
+    },
+    "afl_002_aoa4": {
+      "failure_re_velocity": 100.0,
+      "failure_re_pressure": 100.0,
+      "errors_by_re": {
+        "100.0": {
+          "rel_l2_vel": 0.2827643156051636,
+          "rel_l2_p": 0.9998251795768738,
+          "rel_l2_mean": 0.5818286736806234
+        },
+        "400.0": {
+          "rel_l2_vel": 0.3527769446372986,
+          "rel_l2_p": 1.0096120834350586,
+          "rel_l2_mean": 0.6192633807659149
+        }
+      }
+    },
+    "afl_003_aoa4": {
+      "failure_re_velocity": 1000.0,
+      "failure_re_pressure": 1000.0,
+      "errors_by_re": {
+        "1000.0": {
+          "rel_l2_vel": 0.3796592950820923,
+          "rel_l2_p": 1.0116801261901855,
+          "rel_l2_mean": 0.622647613286972
+        }
+      }
+    },
+    "afl_010_aoa4": {
+      "failure_re_velocity": 1000.0,
+      "failure_re_pressure": 1000.0,
+      "errors_by_re": {
+        "1000.0": {
+          "rel_l2_vel": 0.3719900846481323,
+          "rel_l2_p": 1.0245379209518433,
+          "rel_l2_mean": 0.6052677035331726
+        }
+      }
+    }
+  }
+}

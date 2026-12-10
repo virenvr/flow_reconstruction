@@ -1,0 +1,18 @@
+{
+  "evaluated": "2026-12-10 13:59:32",
+  "models": {
+    "final": "20261210-135811_pinn_cond-final",
+    "baseline": "20261210-135800_pinn_cond-baseline"
+  },
+  "n_cases": {
+    "fit": 4,
+    "heldout_angles": 4,
+    "test_unseen": 4,
+    "test_extrap": 4
+  },
+  "timing": {
+    "mean_inference_s": 0.0071219532619579695,
+    "mean_cfd_s": 60.0,
+    "speedup": 8424.655118209072
+  }
+}

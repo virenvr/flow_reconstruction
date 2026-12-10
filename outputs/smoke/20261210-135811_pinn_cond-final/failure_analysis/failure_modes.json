@@ -1,0 +1,124 @@
+{
+  "run_id": "20261210-135811_pinn_cond-final",
+  "signals": {
+    "re_error_ratio": 1.0922429129946196,
+    "re_gen_gap": 0.0271229209923321,
+    "aoa_error_ratio": 1.303527579037557,
+    "geometry_error_ratio": null,
+    "grad_norm_ratio": 1.9481601775825252,
+    "ntk_condition": 17037397814.930601,
+    "wall_error_ratio": 2.360643760994109,
+    "high_freq_fraction": 0.1032005988934894,
+    "bc_residual": 0.04065028161955221,
+    "sensor_overfit_ratio": 1.9775194471482545,
+    "sensor_distance_ratio": 1.0339750807849342,
+    "continuity_ratio": 9.529866887693098,
+    "stall_improvement": null
+  },
+  "modes": {
+    "high_re_failure": {
+      "signal": "re_error_ratio",
+      "value": 1.0922429129946196,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.728161941996413,
+      "description": "Error and residual grow with Re (thinner boundary layers, larger gradients)"
+    },
+    "poor_re_generalization": {
+      "signal": "re_gen_gap",
+      "value": 0.0271229209923321,
+      "threshold": 0.25,
+      "triggered": false,
+      "severity": 0.1084916839693284,
+      "description": "Validation (held-out Re) error well above training-Re error"
+    },
+    "hard_aoa": {
+      "signal": "aoa_error_ratio",
+      "value": 1.303527579037557,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.8690183860250379,
+      "description": "Error concentrated at extreme angles (separation)"
+    },
+    "hard_geometry": {
+      "signal": "geometry_error_ratio",
+      "value": null,
+      "threshold": 1.5,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    },
+    "gradient_pathology": {
+      "signal": "grad_norm_ratio",
+      "value": 1.9481601775825252,
+      "threshold": 10.0,
+      "triggered": false,
+      "severity": 0.19481601775825252,
+      "description": "One loss term dominates the parameter gradients"
+    },
+    "ntk_ill_conditioning": {
+      "signal": "ntk_condition",
+      "value": 17037397814.930601,
+      "threshold": 100000000.0,
+      "triggered": true,
+      "severity": 170.373978149306,
+      "description": "Large max/min NTK eigenvalue ratio"
+    },
+    "localized_failure": {
+      "signal": "wall_error_ratio",
+      "value": 2.360643760994109,
+      "threshold": 2.0,
+      "triggered": true,
+      "severity": 1.1803218804970546,
+      "description": "Error concentrated near the wall / edges"
+    },
+    "spectral_bias": {
+      "signal": "high_freq_fraction",
+      "value": 0.1032005988934894,
+      "threshold": 0.3,
+      "triggered": false,
+      "severity": 0.34400199631163136,
+      "description": "Residual / error energy at high wavenumbers (missing sharp features)"
+    },
+    "bc_violation": {
+      "signal": "bc_residual",
+      "value": 0.04065028161955221,
+      "threshold": 0.001,
+      "triggered": true,
+      "severity": 40.65028161955221,
+      "description": "No-slip or far-field residual above threshold"
+    },
+    "sensor_overfitting": {
+      "signal": "sensor_overfit_ratio",
+      "value": 1.9775194471482545,
+      "threshold": 5.0,
+      "triggered": false,
+      "severity": 0.39550388942965087,
+      "description": "Sensors fitted but field error high (data-physics conflict)"
+    },
+    "under_observed": {
+      "signal": "sensor_distance_ratio",
+      "value": 1.0339750807849342,
+      "threshold": 2.0,
+      "triggered": false,
+      "severity": 0.5169875403924671,
+      "description": "Error grows with distance from the nearest sensor"
+    },
+    "continuity_error": {
+      "signal": "continuity_ratio",
+      "value": 9.529866887693098,
+      "threshold": 1.0,
+      "triggered": true,
+      "severity": 9.529866887693098,
+      "description": "Continuity residual large relative to the momentum residual"
+    },
+    "optimizer_stall": {
+      "signal": "stall_improvement",
+      "value": null,
+      "threshold": 0.01,
+      "triggered": false,
+      "severity": 0.0,
+      "note": "not measurable for this run"
+    }
+  }
+}

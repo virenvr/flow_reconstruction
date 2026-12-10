@@ -1,0 +1,63 @@
+{
+  "run_id": "20261210-135800_pinn_cond-baseline",
+  "before_triggered": [
+    "ntk_ill_conditioning",
+    "localized_failure",
+    "bc_violation",
+    "continuity_error"
+  ],
+  "signals": {
+    "re_error_ratio": [
+      1.0922429129946196,
+      1.0922429129946196
+    ],
+    "re_gen_gap": [
+      0.0271229209923321,
+      0.0271229209923321
+    ],
+    "aoa_error_ratio": [
+      1.303527579037557,
+      1.303527579037557
+    ],
+    "geometry_error_ratio": [
+      null,
+      null
+    ],
+    "grad_norm_ratio": [
+      1.9481601775825252,
+      1.9481601775825252
+    ],
+    "ntk_condition": [
+      17037397814.930601,
+      17037397814.930601
+    ],
+    "wall_error_ratio": [
+      2.360643760994109,
+      2.360643760994109
+    ],
+    "high_freq_fraction": [
+      0.1032005988934894,
+      0.1032005988934894
+    ],
+    "bc_residual": [
+      0.04065028161955221,
+      0.04065028161955221
+    ],
+    "sensor_overfit_ratio": [
+      1.9775194471482545,
+      1.9775194471482545
+    ],
+    "sensor_distance_ratio": [
+      1.0339750807849342,
+      1.0339750807849342
+    ],
+    "continuity_ratio": [
+      9.529866887693098,
+      9.529866887693098
+    ],
+    "stall_improvement": [
+      null,
+      null
+    ]
+  }
+}
